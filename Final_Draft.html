@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>Your Data Has a Price Tag – CS 263 Final Project</title>
+    <link rel="stylesheet" href="fontawesome-5.5/css/all.min.css" />
+    <link rel="stylesheet" href="slick/slick.css">
+    <link rel="stylesheet" href="slick/slick-theme.css">
+    <link rel="stylesheet" href="magnific-popup/magnific-popup.css">
+    <link rel="stylesheet" href="css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/tooplate-infinite-loop.css" />
+    <style>
+      .tm-ethical-badge {
+        display: inline-block;
+        background: rgba(255,255,255,0.15);
+        border-left: 4px solid #f0a500;
+        padding: 6px 12px;
+        margin-bottom: 10px;
+        border-radius: 0 4px 4px 0;
+        font-weight: 600;
+        font-size: 0.85rem;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+      .tm-option-card {
+        background: #f8f9fa;
+        border-top: 4px solid;
+        padding: 24px;
+        margin-bottom: 24px;
+        border-radius: 4px;
+      }
+      .tm-option-card.opt-1 { border-color: #3a7bd5; }
+      .tm-option-card.opt-2 { border-color: #27ae60; }
+      .tm-option-card.opt-3 { border-color: #e67e22; }
+      .tm-option-card h4 { margin-bottom: 10px; font-weight: 700; }
+      .tm-option-card .pros-cons { font-size: 0.9rem; margin-top: 10px; }
+      .tm-option-card .pros-cons span { font-weight: 700; }
+      .discussion-q {
+        background: rgba(255,255,255,0.08);
+        border-left: 3px solid #f0a500;
+        padding: 14px 18px;
+        margin-bottom: 16px;
+        border-radius: 0 4px 4px 0;
+        font-size: 1rem;
+        line-height: 1.6;
+      }
+      .stat-highlight {
+        font-size: 2.2rem;
+        font-weight: 800;
+        color: #f0a500;
+        line-height: 1.1;
+        display: block;
+        margin-bottom: 4px;
+      }
+      .stat-box {
+        text-align: center;
+        padding: 20px 10px;
+      }
+
+      /* ── Testimonial image size fix ── */
+      .tm-testimonial-item img {
+        width: 150px !important;
+        height: 150px !important;
+        object-fit: cover;
+        border-radius: 50%;
+      }
+
+      /* ── Discussion background fix ── */
+      #contact {
+        background-image: url('img/infinite-loop-04.png');
+        background-size: 150%;
+      }
+
+      /* ── Quiz ── */
+      #quiz {
+        background: #1a1a2e;
+        padding: 80px 0;
+      }
+      .quiz-wrapper {
+        max-width: 720px;
+        margin: 0 auto;
+      }
+      .quiz-progress-bar {
+        background: rgba(255,255,255,0.1);
+        border-radius: 99px;
+        height: 6px;
+        margin-bottom: 32px;
+        overflow: hidden;
+      }
+      .quiz-progress-fill {
+        height: 100%;
+        background: #f0a500;
+        border-radius: 99px;
+        transition: width 0.4s ease;
+      }
+      .quiz-question-block {
+        display: none;
+      }
+      .quiz-question-block.active {
+        display: block;
+        animation: fadeSlide 0.35s ease;
+      }
+      @keyframes fadeSlide {
+        from { opacity: 0; transform: translateY(14px); }
+        to   { opacity: 1; transform: translateY(0); }
+      }
+      .quiz-q-text {
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: #fff;
+        margin-bottom: 22px;
+        line-height: 1.6;
+      }
+      .quiz-q-number {
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: #f0a500;
+        margin-bottom: 10px;
+        font-weight: 700;
+      }
+      .quiz-options {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 24px;
+      }
+      .quiz-options li {
+        margin-bottom: 12px;
+      }
+      .quiz-options button {
+        width: 100%;
+        text-align: left;
+        background: rgba(255,255,255,0.06);
+        border: 1.5px solid rgba(255,255,255,0.12);
+        color: #e0e0e0;
+        padding: 13px 18px;
+        border-radius: 6px;
+        font-size: 0.97rem;
+        cursor: pointer;
+        transition: background 0.2s, border-color 0.2s, color 0.2s;
+        line-height: 1.45;
+      }
+      .quiz-options button:hover:not(:disabled) {
+        background: rgba(240,165,0,0.12);
+        border-color: #f0a500;
+        color: #fff;
+      }
+      .quiz-options button.correct {
+        background: rgba(39,174,96,0.2);
+        border-color: #27ae60;
+        color: #fff;
+      }
+      .quiz-options button.incorrect {
+        background: rgba(231,76,60,0.2);
+        border-color: #e74c3c;
+        color: #fff;
+      }
+      .quiz-options button.reveal-correct {
+        background: rgba(39,174,96,0.12);
+        border-color: #27ae60;
+        color: #aee8c0;
+      }
+      .quiz-options button:disabled {
+        cursor: default;
+      }
+      .quiz-explanation {
+        background: rgba(255,255,255,0.05);
+        border-left: 3px solid #f0a500;
+        padding: 12px 16px;
+        border-radius: 0 4px 4px 0;
+        color: #ccc;
+        font-size: 0.92rem;
+        line-height: 1.6;
+        margin-bottom: 20px;
+        display: none;
+      }
+      .quiz-explanation.visible {
+        display: block;
+        animation: fadeSlide 0.3s ease;
+      }
+      .quiz-next-btn {
+        background: #f0a500;
+        color: #1a1a2e;
+        border: none;
+        padding: 11px 28px;
+        border-radius: 4px;
+        font-weight: 700;
+        font-size: 0.95rem;
+        cursor: pointer;
+        display: none;
+        transition: background 0.2s;
+      }
+      .quiz-next-btn:hover { background: #e09400; }
+      .quiz-next-btn.visible { display: inline-block; }
+      .quiz-result {
+        display: none;
+        text-align: center;
+        padding: 20px 0;
+        animation: fadeSlide 0.4s ease;
+      }
+      .quiz-result.visible { display: block; }
+      .quiz-score-circle {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        border: 4px solid #f0a500;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 24px;
+        font-size: 2.2rem;
+        font-weight: 800;
+        color: #f0a500;
+      }
+      .quiz-result h3 {
+        color: #fff;
+        font-size: 1.5rem;
+        margin-bottom: 12px;
+      }
+      .quiz-result p {
+        color: #bbb;
+        font-size: 1rem;
+        max-width: 480px;
+        margin: 0 auto 24px;
+        line-height: 1.6;
+      }
+      .quiz-restart-btn {
+        background: transparent;
+        color: #f0a500;
+        border: 2px solid #f0a500;
+        padding: 10px 26px;
+        border-radius: 4px;
+        font-weight: 700;
+        font-size: 0.95rem;
+        cursor: pointer;
+        transition: background 0.2s, color 0.2s;
+      }
+      .quiz-restart-btn:hover {
+        background: #f0a500;
+        color: #1a1a2e;
+      }
+    </style>
+<!--
+Tooplate 2117 Infinite Loop
+https://www.tooplate.com/view/2117-infinite-loop
+Content adapted for CS 263 Ethics Final Project – Thomas Xiong
+-->
+  </head>
+  <body>
+
+    <!-- Hero section -->
+    <section id="infinite" class="text-white tm-font-big tm-parallax">
+      <!-- Navigation -->
+      <nav class="navbar navbar-expand-md tm-navbar" id="tmNav">
+        <div class="container">
+          <div class="tm-next">
+            <a href="#infinite" class="navbar-brand">Data &amp; Privacy</a>
+          </div>
+          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="fas fa-bars navbar-toggler-icon"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav ml-auto">
+              <li class="nav-item">
+                <a class="nav-link tm-nav-link" href="#infinite">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link tm-nav-link" href="#whatwedo">The Issues</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link tm-nav-link" href="#testimonials">Stakeholders</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link tm-nav-link" href="#gallery">Options for Action</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link tm-nav-link" href="#quiz">Quiz</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link tm-nav-link" href="#contact">Discussion</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+
+      <div class="text-center tm-hero-text-container">
+        <div class="tm-hero-text-container-inner">
+          <h2 class="tm-hero-title">Your Data Has a Price Tag</h2>
+          <p class="tm-hero-subtitle">
+            Every day, companies you've never heard of are buying and selling your personal information.
+            <br>Here's what that means, and what you can do about it.
+          </p>
+        </div>
+      </div>
+
+      <div class="tm-next tm-intro-next">
+        <a href="#whatwedo" class="text-center tm-down-arrow-link">
+          <i class="fas fa-2x fa-arrow-down tm-down-arrow"></i>
+        </a>
+      </div>
+    </section>
+
+    <!-- Introduction + Ethical Issues -->
+    <section id="whatwedo" class="tm-section-pad-top">
+      <div class="container">
+
+        <div class="row tm-content-box"><!-- intro -->
+          <div class="col-lg-12 col-xl-12">
+            <div class="tm-intro-text-container">
+              <h2 class="tm-text-primary mb-4 tm-section-title">What Are Data Brokers?</h2>
+              <p class="mb-4 tm-intro-text">
+                Data brokers are businesses that collect your personal information from smartphone apps, loyalty reward cards, public records, online purchase histories, and social media, then packaged it into detailed consumer profiles and sell access to marketers, employers, insurers, landlords, and even law enforcement agencies. Most people have never heard of them, yet companies like LexisNexis, Acxiom, and Spokeo maintain records on <strong>hundreds of millions of people</strong> with almost no obligation to inform you.
+              </p>
+              <p class="mb-4 tm-intro-text">
+                In 2024, National Public Data, a data broker, suffered one of the largest breaches in U.S. history, exposing the Social Security numbers and personal details of an estimated <strong>2.7 billion records</strong>. The people affected had never directly interacted with the company and had no way of knowing their information was held there. This is the industry that operates in the background of the digital economy, profiling your life for profit.
+              </p>
+            </div>
+          </div>
+        </div><!-- intro -->
+
+        <!-- Key stats -->
+        <div class="row tm-content-box">
+          <div class="col-lg-4">
+            <div class="stat-box">
+              <span class="stat-highlight">2.7B</span>
+              Records exposed in the 2024 National Public Data breach
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="stat-box">
+              <span class="stat-highlight">$0</span>
+              What most people earn when their data is sold. Brokers keep all the profits.
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="stat-box">
+              <span class="stat-highlight">0</span>
+              Federal laws in the U.S. specifically governing data brokers
+            </div>
+          </div>
+        </div>
+
+        <!-- Ethical Issues -->
+        <div class="row tm-content-box">
+          <div class="col-lg-1">
+            <i class="fas fa-3x fa-user-shield text-center tm-icon"></i>
+          </div>
+          <div class="col-lg-5">
+            <div class="tm-intro-text-container">
+              <h2 class="tm-text-primary mb-4">Consent &amp; Autonomy</h2>
+              <p class="mb-4 tm-intro-text">
+                Data is collected and sold without individuals' knowledge or meaningful agreement. You cannot consent to something you don't know is happening. This fundamentally undermines personal autonomy, which is your right to control information about yourself.
+              </p>
+              <div class="tm-ethical-badge">Ethical Issue #1</div>
+            </div>
+          </div>
+
+          <div class="col-lg-1">
+            <i class="fas fa-3x fa-eye-slash text-center tm-icon"></i>
+          </div>
+          <div class="col-lg-5">
+            <div class="tm-intro-text-container">
+              <h2 class="tm-text-primary mb-4">Privacy</h2>
+              <p class="mb-4 tm-intro-text">
+                Detailed personal profiles reveal intimate details about people's lives. When this information flows freely to unknown buyers, it creates serious risks, including targeted manipulation and discrimination to stalking and identity theft.
+              </p>
+              <div class="tm-ethical-badge">Ethical Issue #2</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row tm-content-box">
+          <div class="col-lg-1">
+            <i class="fas fa-3x fa-balance-scale text-center tm-icon"></i>
+          </div>
+          <div class="col-lg-5">
+            <div class="tm-intro-text-container">
+              <h2 class="tm-text-primary mb-4">Accountability</h2>
+              <p class="mb-4 tm-intro-text">
+                Data brokers face almost no legal obligation to be transparent about what they collect, who they sell to, or how their data is used. When harms occur, as in the National Public Data breach, affected individuals have very limited legal recourse.
+              </p>
+              <div class="tm-ethical-badge">Ethical Issue #3</div>
+              <div class="tm-continue mt-3">
+                <a href="#testimonials" class="tm-intro-text tm-btn-primary">Who's Affected?</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-1">
+            <i class="fas fa-3x fa-landmark text-center tm-icon"></i>
+          </div>
+          <div class="col-lg-5">
+            <div class="tm-intro-text-container">
+              <h2 class="tm-text-primary mb-4">Government Overreach</h2>
+              <p class="mb-4 tm-intro-text">
+                Certain federal agencies purchase consumer data from brokers specifically to bypass the warrant requirements that would otherwise apply. This creates a legal gray zone that undermines Fourth Amendment protections, and makes it hard for government to credibly regulate the very practice it benefits from.
+              </p>
+              <div class="tm-ethical-badge">Ethical Issue #4</div>
+              <div class="tm-continue mt-3">
+                <a href="#gallery" class="tm-intro-text tm-btn-primary">What Can Be Done?</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Stakeholders (carousel) -->
+    <section id="testimonials" class="tm-section-pad-top tm-parallax-2">
+      <div class="container tm-testimonials-content">
+        <div class="row">
+          <div class="col-lg-12 tm-content-box">
+            <h2 class="text-white text-center mb-4 tm-section-title">Who Is Affected?</h2>
+            <p class="mx-auto tm-section-desc text-center">
+              The data broker industry touches nearly everyone, but the stakes are not equal. Here are the key stakeholders in this issue.
+            </p>
+            <div class="mx-auto tm-gallery-container tm-gallery-container-2">
+              <div class="tm-testimonials-carousel">
+
+                <figure class="tm-testimonial-item">
+                  <img src="img/testimonial-img-05.webp" alt="The General Public" class="img-fluid mx-auto">
+                  <blockquote>Ordinary people are the primary subjects of data brokering, yet most are completely unaware that their personal information is being collected and sold. Vulnerable groups, including the elderly, minors, low-income communities, face the greatest harm with the least recourse.</blockquote>
+                  <figcaption>The General Public</figcaption>
+                </figure>
+
+                <figure class="tm-testimonial-item">
+                  <img src="img/testimonial-img-06.webp" alt="Companies and Organizations" class="img-fluid mx-auto">
+                  <blockquote>Technology firms, retailers, healthcare providers, and financial institutions participate in the data broker ecosystem as both sellers and buyers. They face a real ethical tension: strong short-term financial incentives to collect and sell data, offset by legal liability and reputational risk.</blockquote>
+                  <figcaption>Companies &amp; Organizations</figcaption>
+                </figure>
+
+                <figure class="tm-testimonial-item">
+                  <img src="img/testimonial-img-07.webp" alt="Government Agencies" class="img-fluid mx-auto">
+                  <blockquote>Government agencies occupy a uniquely complicated position: they are both regulators of the industry and, in some cases, active participants in it. Agencies like the FTC have enforcement authority, while other federal arms purchase data commercially to bypass Fourth Amendment warrant requirements.</blockquote>
+                  <figcaption>Government Agencies</figcaption>
+                </figure>
+
+                <figure class="tm-testimonial-item">
+                  <img src="img/testimonial-img-04.jpg" alt="Maya, 22" class="img-fluid mx-auto">
+                  <blockquote>"I knew companies tracked me in some vague sense, but I had no idea my address and income estimate were being sold to strangers. What do I do now?", Maya, 22, college student. Active on social media, uses loyalty apps, first encountering this issue through a shared link.</blockquote>
+                  <figcaption>Maya, 22 – College Student</figcaption>
+                </figure>
+
+                <figure class="tm-testimonial-item">
+                  <img src="img/testimonial-img-02.jpg" alt="Carmen, 71" class="img-fluid mx-auto">
+                  <blockquote>"Someone called me and already knew my home address and roughly what I earn. My child said it might be from a data broker. How did this happen, and how do I stop it?", Carmen, 71, retired teacher. Received a suspicious call using her personal information.</blockquote>
+                  <figcaption>Carmen, 71 – Retired Teacher</figcaption>
+                </figure>
+
+                <figure class="tm-testimonial-item">
+                  <img src="img/testimonial-img-03.jpg" alt="Derek, 41" class="img-fluid mx-auto">
+                  <blockquote>"I run a small landscaping business and I actually pay for customer lists from a data broker to find leads. It never occurred to me that I was participating in something people might find harmful, or that my own data is out there being sold just the same." Derek, 41, small business owner. Uses broker data for marketing, unaware of the ethical dimensions or that he is also a data subject.</blockquote>
+                  <figcaption>Derek, 41 – Small Business Owner</figcaption>
+                </figure>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="tm-bg-overlay"></div>
+    </section>
+
+    <!-- Options for Action -->
+    <section id="gallery" class="tm-section-pad-top">
+      <div class="container tm-container-gallery">
+        <div class="row">
+          <div class="text-center col-12">
+            <h2 class="tm-text-primary tm-section-title mb-4">Options for Action</h2>
+            <p class="mx-auto tm-section-desc">
+              There is no single fix for the data broker problem. Here are three distinct paths forward, each with real trade-offs.
+            </p>
+          </div>
+        </div>
+
+        <div class="row mt-4">
+          <div class="col-lg-4">
+            <div class="tm-option-card opt-1">
+              <i class="fas fa-2x fa-gavel tm-text-primary mb-3"></i>
+              <h4>Option 1: Federal Privacy Legislation</h4>
+              <p>Pass a U.S. law modeled on Europe's GDPR that sets nationwide rules on data collection, retention, and sales, with a private right of action and mandatory broker registration.</p>
+              <div class="pros-cons">
+                <span>Pros:</span> Consistent protection for all Americans. Closes state-by-state loopholes. Addresses government warrant-circumvention.
+              </div>
+              <div class="pros-cons mt-2">
+                <span>Cons:</span> Slow to pass. Intense industry lobbying. Complex cross-border enforcement.
+              </div>
+              <div class="pros-cons mt-2">
+                <em><strong>Rights &amp; Justice Lens:</strong> Personal data belongs to the person it describes. Buying and selling it without consent violates that person's right to control their own identity. Federal law would also close the geographic injustice that currently gives Californians protections most Americans lack. Every person, regardless of where they live, is owed equal treatment under the law.</em>
+              </div>
+              <div class="pros-cons mt-2">
+                <em><strong>Communitarian Lens:</strong> A shared democratic society requires shared rules. Allowing an unregulated data economy to operate in the background undermines the communal trust that institutions depend on. Legislation signals that privacy is a public good, not just a personal preference.</em>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="tm-option-card opt-2">
+              <i class="fas fa-2x fa-toggle-off tm-text-primary mb-3"></i>
+              <h4>Option 2: Universal Opt-Out Registry</h4>
+              <p>Require brokers to participate in a centralized opt-out system, similar to the Do Not Call Registry, so individuals can remove their data from all brokers simultaneously with one request.</p>
+              <div class="pros-cons">
+                <span>Pros:</span> Gives immediate practical control. Technologically feasible. No lengthy legislative process.
+              </div>
+              <div class="pros-cons mt-2">
+                <span>Cons:</span> Only helps those who know about it. Burden stays on individuals. Brokers may re-collect data after deletion.
+              </div>
+              <div class="pros-cons mt-2">
+                <em><strong>Utilitarian Lens:</strong> For the people who use it, an opt-out registry produces real, immediate harm reduction: less spam, less exposure to scams, less risk of stalking. However, the overall utility is limited though. Vulnerable populations like Carmen are the least likely to find and use such a system, meaning those with the most to gain are often left behind.</em>
+              </div>
+              <div class="pros-cons mt-2">
+                <em><strong>Care Ethics Lens:</strong> This option respects individual agency and responds to the concerns of people who are already feeling violated. It acknowledges relationships and feelings. But it places the burden of care on the wrong party. Individuals should not have to repair a harm they did not cause.</em>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="tm-option-card opt-3">
+              <i class="fas fa-2x fa-bullhorn tm-text-primary mb-3"></i>
+              <h4>Option 3: Education &amp; Transparency</h4>
+              <p>Require brokers to publish plain-language disclosures of what they collect and who they sell to, paired with a national public education campaign on data privacy rights.</p>
+              <div class="pros-cons">
+                <span>Pros:</span> Low political resistance. Raises awareness. May create market pressure for ethical behavior.
+              </div>
+              <div class="pros-cons mt-2">
+                <span>Cons:</span> Doesn't stop data collection. Relies on individuals to act. Unlikely to reach most vulnerable populations.
+              </div>
+              <div class="pros-cons mt-2">
+                <em><strong>Virtue Lens:</strong> Requiring honest disclosure pushes companies toward integrity, the kind of character we want institutions to have. If Derek (a small business owner buying data) truly understood what he was participating in, would he continue? Transparency creates the conditions for virtuous decision-making rather than ignorant complicity.</em>
+              </div>
+              <div class="pros-cons mt-2">
+                <em><strong>Utilitarian Lens:</strong> Education is the lowest-impact option by most measures. It produces good outcomes only for a small, already-informed population. For the majority, including those most harmed by the industry, it does the least good of the three options.</em>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Deep Dive highlight -->
+        <div class="row tm-content-box mt-4">
+          <div class="col-lg-12">
+            <h3 class="tm-text-primary mb-3">How the Data Pipeline Works</h3>
+            <p class="tm-intro-text">
+              The data broker industry operates through a largely invisible pipeline. It begins with passive collection. Every time you use a smartphone app, click "accept" on a cookie banner, swipe a loyalty card, or have a court document filed in your name, data is generated. Brokers aggregate this raw data into consumer profiles that can include your name, current and historical addresses, estimated household income, political affiliation, religious beliefs, health conditions, purchasing patterns, and social connections. These profiles are sold, often for pennies per record, to marketers, insurers, employers, landlords, and law enforcement. Most people have no idea the pipeline exists, no clear way to see what is held about them, and no simple mechanism to correct errors or request removal.
+            </p>
+            <p class="tm-intro-text mt-3">
+              <strong>Current law:</strong> California's CCPA (2018, strengthened 2020) is the strongest state-level protection in the U.S., giving residents the right to know what data is collected, request deletion, and opt out of data sales. No equivalent federal law exists. The FTC has limited enforcement authority, and data collected from public records is generally considered fair game regardless of how it is aggregated.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Interactive Quiz -->
+    <section id="quiz">
+      <div class="container">
+        <div class="row">
+          <div class="text-center col-12 mb-5">
+            <h2 style="color:#fff; font-size:2rem; font-weight:800;">How Much Do You Know?</h2>
+            <p style="color:#aaa; max-width:560px; margin:12px auto 0; font-size:1rem; line-height:1.6;">
+              Test your knowledge on data brokers and privacy. 7 questions, each one tied to real facts from this page.
+            </p>
+          </div>
+        </div>
+
+        <div class="quiz-wrapper">
+          <div class="quiz-progress-bar">
+            <div class="quiz-progress-fill" id="quizProgress" style="width:0%"></div>
+          </div>
+
+          <!-- Q1 -->
+          <div class="quiz-question-block active" data-index="0">
+            <div class="quiz-q-number">Question 1 of 7</div>
+            <div class="quiz-q-text">How many records were exposed in the 2024 National Public Data breach?</div>
+            <ul class="quiz-options">
+              <li><button data-correct="false" onclick="quizAnswer(this)">500 million</button></li>
+              <li><button data-correct="true" onclick="quizAnswer(this)">2.7 billion</button></li>
+              <li><button data-correct="false" onclick="quizAnswer(this)">14 million</button></li>
+              <li><button data-correct="false" onclick="quizAnswer(this)">100 million</button></li>
+            </ul>
+            <div class="quiz-explanation">The 2024 National Public Data breach exposed an estimated <strong>2.7 billion records</strong>, including Social Security numbers, affecting people who had never directly interacted with the company.</div>
+            <button class="quiz-next-btn" onclick="quizNext()">Next Question →</button>
+          </div>
+
+          <!-- Q2 -->
+          <div class="quiz-question-block" data-index="1">
+            <div class="quiz-q-number">Question 2 of 7</div>
+            <div class="quiz-q-text">How many federal laws in the U.S. specifically regulate data brokers?</div>
+            <ul class="quiz-options">
+              <li><button data-correct="false" onclick="quizAnswer(this)">Several, it's a well-regulated industry</button></li>
+              <li><button data-correct="false" onclick="quizAnswer(this)">Two: one for consumer data and one for health data</button></li>
+              <li><button data-correct="true" onclick="quizAnswer(this)">Zero, there are no federal laws specifically targeting data brokers</button></li>
+              <li><button data-correct="false" onclick="quizAnswer(this)">One, passed in 2018</button></li>
+            </ul>
+            <div class="quiz-explanation">There are currently <strong>zero federal laws</strong> in the U.S. that specifically govern data brokers. California's CCPA is the strongest state-level protection, but most Americans have no equivalent rights.</div>
+            <button class="quiz-next-btn" onclick="quizNext()">Next Question →</button>
+          </div>
+
+          <!-- Q3 -->
+          <div class="quiz-question-block" data-index="2">
+            <div class="quiz-q-number">Question 3 of 7</div>
+            <div class="quiz-q-text">Which of the following is NOT typically included in a data broker consumer profile?</div>
+            <ul class="quiz-options">
+              <li><button data-correct="false" onclick="quizAnswer(this)">Your estimated household income</button></li>
+              <li><button data-correct="false" onclick="quizAnswer(this)">Your political affiliation</button></li>
+              <li><button data-correct="true" onclick="quizAnswer(this)">Your private text messages</button></li>
+              <li><button data-correct="false" onclick="quizAnswer(this)">Your past addresses</button></li>
+            </ul>
+            <div class="quiz-explanation">Broker profiles can include income estimates, political affiliation, religious beliefs, health conditions, purchasing patterns, and address history, but private communications like text messages are generally not accessible to them (though metadata can be).</div>
+            <button class="quiz-next-btn" onclick="quizNext()">Next Question →</button>
+          </div>
+
+          <!-- Q4 -->
+          <div class="quiz-question-block" data-index="3">
+            <div class="quiz-q-number">Question 4 of 7</div>
+            <div class="quiz-q-text">Why do some government agencies purchase data from brokers instead of obtaining a warrant?</div>
+            <ul class="quiz-options">
+              <li><button data-correct="false" onclick="quizAnswer(this)">It's faster and cheaper</button></li>
+              <li><button data-correct="true" onclick="quizAnswer(this)">Commercially purchased data bypasses Fourth Amendment warrant requirements</button></li>
+              <li><button data-correct="false" onclick="quizAnswer(this)">Warrants don't apply to digital data</button></li>
+              <li><button data-correct="false" onclick="quizAnswer(this)">They are legally required to use brokers for certain investigations</button></li>
+            </ul>
+            <div class="quiz-explanation">When the government <em>buys</em> data on the open market, courts have generally not treated it as a "search" requiring a warrant. This creates a legal gray zone that lets agencies access personal information they couldn't otherwise obtain without judicial oversight.</div>
+            <button class="quiz-next-btn" onclick="quizNext()">Next Question →</button>
+          </div>
+
+          <!-- Q5 -->
+          <div class="quiz-question-block" data-index="4">
+            <div class="quiz-q-number">Question 5 of 7</div>
+            <div class="quiz-q-text">What does the California CCPA give residents the right to do?</div>
+            <ul class="quiz-options">
+              <li><button data-correct="false" onclick="quizAnswer(this)">Sue data brokers for any use of their data</button></li>
+              <li><button data-correct="false" onclick="quizAnswer(this)">Prevent all companies from collecting their data</button></li>
+              <li><button data-correct="true" onclick="quizAnswer(this)">Know what data is collected, request deletion, and opt out of data sales</button></li>
+              <li><button data-correct="false" onclick="quizAnswer(this)">Receive payment when their data is sold</button></li>
+            </ul>
+            <div class="quiz-explanation">California's CCPA (2018, strengthened 2020) gives residents the right to know what personal data is collected about them, request its deletion, and opt out of its sale. No equivalent federal law exists for the rest of the country.</div>
+            <button class="quiz-next-btn" onclick="quizNext()">Next Question →</button>
+          </div>
+
+          <!-- Q6 -->
+          <div class="quiz-question-block" data-index="5">
+            <div class="quiz-q-number">Question 6 of 7</div>
+            <div class="quiz-q-text">Which of these is a primary source of data for brokers?</div>
+            <ul class="quiz-options">
+              <li><button data-correct="false" onclick="quizAnswer(this)">Hospital medical records (directly)</button></li>
+              <li><button data-correct="true" onclick="quizAnswer(this)">Loyalty reward cards, smartphone apps, and public court records</button></li>
+              <li><button data-correct="false" onclick="quizAnswer(this)">Private emails</button></li>
+              <li><button data-correct="false" onclick="quizAnswer(this)">Bank account statements</button></li>
+            </ul>
+            <div class="quiz-explanation">Data brokers aggregate information from loyalty cards, app usage, public records (like court filings and property records), online purchase histories, and social media. Every routine digital interaction can feed the pipeline.</div>
+            <button class="quiz-next-btn" onclick="quizNext()">Next Question →</button>
+          </div>
+
+          <!-- Q7 -->
+          <div class="quiz-question-block" data-index="6">
+            <div class="quiz-q-number">Question 7 of 7</div>
+            <div class="quiz-q-text">Which ethical lens argues that personal data should be regulated because society as a whole, not just individuals, is harmed when privacy erodes?</div>
+            <ul class="quiz-options">
+              <li><button data-correct="false" onclick="quizAnswer(this)">The Rights Lens</button></li>
+              <li><button data-correct="false" onclick="quizAnswer(this)">The Utilitarian Lens</button></li>
+              <li><button data-correct="false" onclick="quizAnswer(this)">The Virtue Lens</button></li>
+              <li><button data-correct="true" onclick="quizAnswer(this)">The Communitarian Lens</button></li>
+            </ul>
+            <div class="quiz-explanation">The <strong>Communitarian Lens</strong> asks which option best serves the community as a whole, not just some members. It frames privacy not as a personal preference but as a shared public good, which is why laws rather than individual opt-outs are often seen as the most communitarian solution.</div>
+            <button class="quiz-next-btn" onclick="quizNext()">See Results →</button>
+          </div>
+
+          <!-- Result -->
+          <div class="quiz-result" id="quizResult">
+            <div class="quiz-score-circle" id="quizScoreCircle">0/7</div>
+            <h3 id="quizResultTitle">Quiz Complete</h3>
+            <p id="quizResultText"></p>
+            <button class="quiz-restart-btn" onclick="quizRestart()">Try Again</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Discussion / Contact -->
+    <section id="contact" class="tm-section-pad-top tm-parallax-2">
+      <div class="container tm-container-contact">
+        <div class="row">
+          <div class="text-center col-12">
+            <h2 class="tm-section-title mb-4">Discussion Questions</h2>
+            <p class="mb-5">
+              These questions are designed to push beyond awareness and toward genuine ethical reflection on who is responsible and what we owe each other in a data-driven world.
+            </p>
+          </div>
+
+          <div class="col-sm-12 col-md-7">
+            <div class="discussion-q">
+              <strong>1.</strong> Should data brokers be required to obtain your explicit permission before collecting and selling your personal data? What would meaningful consent actually look like, and what would change about how the internet works?
+            </div>
+            <div class="discussion-q">
+              <strong>2.</strong> Is it ethical for government agencies to purchase data from brokers to bypass warrant requirements? Does it matter whether the purpose is national security versus domestic law enforcement?
+            </div>
+            <div class="discussion-q">
+              <strong>3.</strong> Who bears the greatest responsibility for protecting personal data: the individuals whose data it is, the companies that collect and sell it, or the governments that are supposed to regulate them?
+            </div>
+            <div class="discussion-q">
+              <strong>4.</strong> California's CCPA gives residents rights that most Americans do not have. Is it fair that privacy protections depend on where you live?
+            </div>
+            <div class="discussion-q">
+              <strong>5.</strong> If you found out your personal information, including your address and estimated income, was available on a data broker site for anyone to look up, what would you do? Does it concern you that removing it would require contacting dozens of separate companies?
+            </div>
+          </div>
+
+          <div class="col-sm-12 col-md-5">
+            <div class="contact-item">
+              <a rel="nofollow" href="https://www.ftc.gov/business-guidance/privacy-security/data-brokers" class="item-link" target="_blank">
+                <i class="fas fa-2x fa-landmark mr-4"></i>
+                <span class="mb-0">FTC on Data Brokers</span>
+              </a>
+            </div>
+            <div class="contact-item">
+              <a rel="nofollow" href="https://oag.ca.gov/privacy/ccpa" class="item-link" target="_blank">
+                <i class="fas fa-2x fa-shield-alt mr-4"></i>
+                <span class="mb-0">California CCPA – Your Rights</span>
+              </a>
+            </div>
+            <div class="contact-item">
+              <a rel="nofollow" href="https://www.consumer.ftc.gov/articles/what-know-about-data-brokers" class="item-link" target="_blank">
+                <i class="fas fa-2x fa-search mr-4"></i>
+                <span class="mb-0">FTC Consumer Guide to Data Brokers</span>
+              </a>
+            </div>
+            <div class="contact-item">
+              <a rel="nofollow" href="https://www.eff.org/issues/privacy" class="item-link" target="_blank">
+                <i class="fas fa-2x fa-user-lock mr-4"></i>
+                <span class="mb-0">EFF: Digital Privacy Resources</span>
+              </a>
+            </div>
+            <div class="contact-item">&nbsp;</div>
+            <p class="text-white mt-3" style="font-size:0.9rem; opacity:0.8;">
+              <strong>CS 263 Ethics: Final Project</strong><br>Thomas Xiong
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="text-center small tm-footer">
+        <p class="mb-0">
+          CS 263 Ethics &mdash; Final Project &mdash; Thomas Xiong &mdash;
+          Template: <a rel="nofollow" href="https://www.tooplate.com" title="HTML templates">Infinite Loop by TOOPLATE</a>
+        </p>
+      </footer>
+    </section>
+
+    <script src="js/jquery-1.9.1.min.js"></script>
+    <script src="slick/slick.min.js"></script>
+    <script src="magnific-popup/jquery.magnific-popup.min.js"></script>
+    <script src="js/easing.min.js"></script>
+    <script src="js/jquery.singlePageNav.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script>
+
+      function getOffSet(){
+        var _offset = 450;
+        var windowHeight = window.innerHeight;
+        if(windowHeight > 500) { _offset = 400; }
+        if(windowHeight > 680) { _offset = 300; }
+        if(windowHeight > 830) { _offset = 210; }
+        return _offset;
+      }
+
+      function setParallaxPosition($doc, multiplier, $object){
+        var offset = getOffSet();
+        var from_top = $doc.scrollTop(),
+          bg_css = 'center ' +(multiplier * from_top - offset) + 'px';
+        $object.css({"background-position" : bg_css });
+      }
+
+      var background_image_parallax = function($object, multiplier, forceSet){
+        multiplier = typeof multiplier !== 'undefined' ? multiplier : 0.5;
+        multiplier = 1 - multiplier;
+        var $doc = $(document);
+        if(forceSet) {
+          setParallaxPosition($doc, multiplier, $object);
+        } else {
+          $(window).scroll(function(){
+            setParallaxPosition($doc, multiplier, $object);
+          });
+        }
+      };
+
+      var background_image_parallax_2 = function($object, multiplier){
+        multiplier = typeof multiplier !== 'undefined' ? multiplier : 0.5;
+        multiplier = 1 - multiplier;
+        var $doc = $(document);
+        $object.css({"background-attachment" : "fixed"});
+        $(window).scroll(function(){
+          if($(window).width() > 768) {
+            var firstTop = $object.offset().top,
+                pos = $(window).scrollTop(),
+                yPos = Math.round((multiplier * (firstTop - pos)) - 186);
+            var bg_css = 'center ' + yPos + 'px';
+            $object.css({"background-position" : bg_css });
+          } else {
+            $object.css({"background-position" : "center" });
+          }
+        });
+      };
+
+      $(function(){
+        background_image_parallax($(".tm-parallax"), 0.30, false);
+        background_image_parallax_2($("#contact"), 0.80);
+        background_image_parallax_2($("#testimonials"), 0.80);
+
+        window.addEventListener('resize', function(){
+          background_image_parallax($(".tm-parallax"), 0.30, true);
+        }, true);
+
+        $(window).scroll(function(e){
+          if($(document).scrollTop() > 120) {
+            $('.tm-navbar').addClass("scroll");
+          } else {
+            $('.tm-navbar').removeClass("scroll");
+          }
+        });
+
+        $('#tmNav a').on('click', function(){
+          $('.navbar-collapse').removeClass('show');
+        });
+
+        $('#tmNav').singlePageNav({
+          'easing': 'easeInOutExpo',
+          'speed': 600
+        });
+
+        $("a").on('click', function(event) {
+          if (this.hash !== "") {
+            event.preventDefault();
+            var hash = this.hash;
+            $('html, body').animate({
+              scrollTop: $(hash).offset().top
+            }, 600, 'easeInOutExpo', function(){
+              window.location.hash = hash;
+            });
+          }
+        });
+
+        $('.tm-testimonials-carousel').slick({
+          dots: true,
+          prevArrow: false,
+          nextArrow: false,
+          infinite: false,
+          slidesToShow: 3,
+          slidesToScroll: 1,
+          responsive: [
+            { breakpoint: 992, settings: { slidesToShow: 2 } },
+            { breakpoint: 768, settings: { slidesToShow: 2 } },
+            { breakpoint: 480, settings: { slidesToShow: 1 } }
+          ]
+        });
+      });
+    </script>
+    <script>
+      // ── Quiz logic ──
+      var quizCurrent = 0;
+      var quizScore = 0;
+      var quizTotal = 7;
+
+      function quizAnswer(btn) {
+        var isCorrect = btn.getAttribute('data-correct') === 'true';
+        var block = btn.closest('.quiz-question-block');
+        var allBtns = block.querySelectorAll('.quiz-options button');
+        allBtns.forEach(function(b) { b.disabled = true; });
+
+        if (isCorrect) {
+          btn.classList.add('correct');
+          quizScore++;
+        } else {
+          btn.classList.add('incorrect');
+          allBtns.forEach(function(b) {
+            if (b.getAttribute('data-correct') === 'true') {
+              b.classList.add('reveal-correct');
+            }
+          });
+        }
+
+        block.querySelector('.quiz-explanation').classList.add('visible');
+        block.querySelector('.quiz-next-btn').classList.add('visible');
+
+        var progress = ((quizCurrent + 1) / quizTotal) * 100;
+        document.getElementById('quizProgress').style.width = progress + '%';
+      }
+
+      function quizNext() {
+        var blocks = document.querySelectorAll('.quiz-question-block');
+        blocks[quizCurrent].classList.remove('active');
+        quizCurrent++;
+        if (quizCurrent < quizTotal) {
+          blocks[quizCurrent].classList.add('active');
+        } else {
+          showQuizResult();
+        }
+      }
+
+      function showQuizResult() {
+        document.getElementById('quizResult').classList.add('visible');
+        document.getElementById('quizScoreCircle').textContent = quizScore + '/' + quizTotal;
+
+        var title, text;
+        if (quizScore === 7) {
+          title = 'Perfect Score!';
+          text = 'You clearly understand how the data broker industry works, and why it matters. Consider sharing this page with someone who doesn\'t.';
+        } else if (quizScore >= 5) {
+          title = 'Strong Knowledge';
+          text = 'You know more than most people about data privacy. Review the questions you missed, and revisit the Options for Action section for a deeper look.';
+        } else if (quizScore >= 3) {
+          title = 'Good Start';
+          text = 'You\'ve picked up key facts, but there\'s more to explore. Scroll back up to the Deep Dive section to fill in the gaps.';
+        } else {
+          title = 'Eye-Opening, Right?';
+          text = 'Most people don\'t know how this industry works. That\'s exactly the problem. Take your time reading through the page and try again.';
+        }
+        document.getElementById('quizResultTitle').textContent = title;
+        document.getElementById('quizResultText').textContent = text;
+      }
+
+      function quizRestart() {
+        quizCurrent = 0;
+        quizScore = 0;
+
+        var blocks = document.querySelectorAll('.quiz-question-block');
+        blocks.forEach(function(block, i) {
+          block.classList.remove('active');
+          var btns = block.querySelectorAll('button');
+          btns.forEach(function(b) {
+            b.disabled = false;
+            b.classList.remove('correct', 'incorrect', 'reveal-correct');
+          });
+          block.querySelector('.quiz-explanation').classList.remove('visible');
+          block.querySelector('.quiz-next-btn').classList.remove('visible');
+        });
+
+        document.getElementById('quizResult').classList.remove('visible');
+        document.getElementById('quizProgress').style.width = '0%';
+        blocks[0].classList.add('active');
+      }
+    </script>
+
+  </body>
+</html>
